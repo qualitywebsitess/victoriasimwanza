@@ -1,0 +1,91 @@
+:root { --white: #fafafa; --black: #0f0f0f; --grey: #6b6b6b; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.02rem/1.7 Poppins, system-ui, sans-serif; background: var(--white); color: var(--black); overflow-x: clip; }
+
+/* ---------- the film ---------- */
+.stage { position: relative; height: 100svh; min-height: 420px; container-type: size; overflow: hidden; background: var(--white); color: var(--black); }
+.stage.dark { background: var(--black); color: var(--white); }
+.film { position: absolute; inset: 0; --u: min(1cqh, .7cqw); }
+.film > * { position: absolute; }
+.big, .line, .word, .thanks { left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; }
+.big { font-weight: 700; font-size: calc(var(--u) * 10); line-height: 1.1; }
+.line { font-weight: 400; font-size: calc(var(--u) * 9.6); }
+.line b { font-weight: 700; }
+.word { font-weight: 700; font-size: calc(var(--u) * 14); z-index: 2; }
+.thanks { font-size: calc(var(--u) * 11); line-height: 1.2; }
+.thanks.bold { font-weight: 700; }
+.card { left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: calc(var(--u) * 5); }
+.card img { width: calc(var(--u) * 36); height: calc(var(--u) * 36); object-fit: cover; }
+.side { writing-mode: vertical-rl; font-weight: 700; font-size: calc(var(--u) * 9); line-height: 1; }
+.small { font-size: calc(var(--u) * 6); }
+.name { font-weight: 700; font-size: calc(var(--u) * 12); line-height: 1.12; }
+.pick { display: inline-block; white-space: nowrap; background: linear-gradient(currentColor, currentColor) no-repeat 0 0 / 0 100%; }
+.pick.on { position: relative; }
+.pick.on::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--white); background: var(--black); clip-path: inset(0 calc(100% - var(--w)) 0 0); }
+.circle { left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--white); transform: translate(-50%, -50%) scale(0); }
+.burst { left: 50%; top: 50%; font-weight: 600; font-size: calc(var(--u) * 6); }
+.burst span { position: absolute; transform: translate(-50%, -50%); }
+
+/* without JavaScript the name card simply shows */
+.film > :not(.card) { visibility: hidden; }
+
+.controls { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 10px; z-index: 5; }
+.controls > * { min-height: 46px; display: inline-flex; align-items: center; padding: 0 22px; border: 2px solid currentColor; border-radius: 40px; font: 600 .9rem Poppins, system-ui, sans-serif; color: inherit; background: none; text-decoration: none; cursor: pointer; }
+.record .controls, .record main { display: none; }
+.record .stage { height: 100vh; }
+
+/* ---------- the CV ---------- */
+section { padding: 72px max(6vw, calc(50vw - 440px)); }
+section.dark { background: var(--black); color: var(--white); }
+h1 { font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.08; text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; text-transform: uppercase; margin-bottom: 28px; }
+h3 { font-size: 1.2rem; line-height: 1.35; }
+.role { font-weight: 600; margin: 10px 0 18px; }
+a { color: inherit; text-underline-offset: 4px; }
+.intro { display: grid; gap: 36px; align-items: center; }
+.intro img { width: min(100%, 360px); height: auto; margin: 0 auto; border-radius: 999px 999px 0 999px; }
+.contact { list-style: none; padding: 0; margin-top: 22px; }
+.contact a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; overflow-wrap: anywhere; }
+article { margin-bottom: 40px; max-width: 70ch; }
+.tools { color: var(--grey); font-size: .92rem; margin: 4px 0 8px; }
+.dark .tools { color: #a6a6a6; }
+article ul { padding-left: 1.2em; }
+.figures { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 20px; }
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.figures dd { font-weight: 700; font-size: clamp(2.6rem, 10vw, 4rem); line-height: 1.1; }
+.figures dt { font-size: .88rem; max-width: 18ch; }
+.skills div { border-top: 1px solid #333; padding: 18px 0; display: grid; gap: 4px; }
+.skills dt { font-weight: 700; }
+.note { margin-top: 28px; color: var(--grey); }
+@media (min-width: 800px) {
+  .intro { grid-template-columns: 360px 1fr; }
+  .skills div { grid-template-columns: 220px 1fr; }
+}
+
+/* headings rise in, letter by letter or word by word */
+.fx-bit { display: inline-block; opacity: 0; transform: translateY(.6em); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 45ms); }
+.in .fx-bit { opacity: 1; transform: none; }
+.fx-word { display: inline-block; white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the calculator stays behind the projects while you read them */
+.calc { position: relative; isolation: isolate; }
+.calc .backdrop { position: sticky; top: 0; height: 100vh; height: 100lvh; margin: -72px calc(-1 * max(6vw, 50vw - 440px)) calc(-100vh + 72px); margin-bottom: calc(-100lvh + 72px); z-index: -1;
+  background: linear-gradient(#05070bb8, #05070bb8), url(calc.jpg) center / cover; }
+.calc .credit { font-size: .72rem; color: #aab2bf; margin-top: 28px; }
+
+/* the video CV at the top: the recruiter is in charge */
+.watch { background: #0f0f0f; color: #fafafa; text-align: center; padding: 28px 16px 36px; }
+.watch h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; }
+.watch p { opacity: .8; margin-bottom: 16px; }
+.watch video { display: block; width: min(960px, 100%); aspect-ratio: 16 / 9; margin: 0 auto; background: #000; }
+.watch nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.watch nav button, .watch nav a { font: 600 .9rem Poppins, system-ui, sans-serif; color: inherit; background: none; border: 1px solid #ffffff73; padding: 10px 14px; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+
+.back { padding: 14px 18px; background: #101010; }
+.back a { color: #fff; }
+
+.ico { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-right: .5em; vertical-align: -.22em; }
